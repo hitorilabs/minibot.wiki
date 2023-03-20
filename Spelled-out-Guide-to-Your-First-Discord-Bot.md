@@ -7,9 +7,25 @@ Your users get a world-class social platform with audio, video, and text and dev
 
 # The Discord-specific Parts
 
-Every Discord "bot" you see on the platform is created through `applications`. You can read more about this distinction in FAQs. To build confidence in what we're actually doing - I'll walk through everything you need to know about creating and tearing down all of the resources we're using.
+Every Discord "bot" you see on the platform is created through `applications`. You can read more about this distinction in FAQs. 
+
+To build confidence in what we're actually doing - we are walking through everything you need to know about creating and tearing down all of the resources we're using.
 
 The only entry point for building Discord `applications` is through https://discord.com/developers/applications
+
+1. Navigate to [discord.com/developers](https://discord.com/developers/applications)
+2. Click `Create Application` (creates `application` resource)
+3. Navigate to `Sidebar > Bot` 
+4. Add `Bot > Disable "Public Bot" Switch` (creates `bot` resource)
+5. Navigate to `Sidebar > OAuth > URL Generator`
+6. Check off `Scopes > "bot"` and `Bot Permissions > Text Permissions > "Send Messages"`
+7. Open URL in another tab and `Add to Server` (creates `integrations` resource and `bot` user)
+
+You can now see that a bot is on your server, it just can't do anything yet. 
+
+- To delete all resources at once, delete the `application` (`Navigate to discord.com/developers > Delete App`)
+- To delete `integrations` navigate to `Server Settings > Integrations > Bots and Apps > Remove Integration`
+- To get rid of the `bot` user, `kick` them out of the server `Right-click Bot Profile > Kick`
 
 # Setup a Discord Bot Locally (Your Development Platform)
 
