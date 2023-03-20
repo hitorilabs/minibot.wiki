@@ -1,7 +1,7 @@
 _Updated 19-03-2023_
 # Primer on Discord
 
-I've never been much of a Discord user, but it's actually one of the greatest platforms for developing apps. Discord probably one of the best examples of "webhook applications" on the internet right now 
+I've never been much of a Discord user, but I just realized it's a killer platforms for developing apps. Discord is probably one of the best examples of "webhook applications" on the internet right now 
 
 Your users get a world-class social platform with audio, video, and text and developers get a fully-featured API for developing `bots` - for **free**.
 
@@ -121,6 +121,10 @@ async def target(request: Request):
 ```
 
 Then, we have to add all of the verification logic (this comes from Discord docs, see FAQs to explain why we add `nacl`)
+
+```
+pip install nacl
+```
 
 ```python
 import json
