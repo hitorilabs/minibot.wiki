@@ -189,8 +189,8 @@ commands_directory = pathlib.Path(__file__).parent.absolute() / "commands"
 
 for file in commands_directory.glob("*.json"):
     with open(file, "r") as f:
-      json = json.load(f)
-      r = requests.post(DISCORD_COMMAND_URL, headers=headers, json=json)
+      command_config = json.load(f)
+      r = requests.post(DISCORD_COMMAND_URL, headers=headers, json=command_config)
       print(r.status_code)
       print(r.text)
 ```
