@@ -160,6 +160,8 @@ async def target(req: Request, res: Response):
 
 ## Register Slash Commands
 
+- [Discord - Registering Slash Commands](https://discord.com/developers/docs/interactions/application-commands#registering-a-command)
+
 Now, when we add the tunnel URL to the interactions endpoint - it will pass the criteria. However, we're still not finished setting up. In order to make the bot useful at all, it needs something like `Slash Commands`.
 
 Here, we'll setup a file that defines a simple Slash Command
