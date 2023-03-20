@@ -134,7 +134,6 @@ app = FastAPI()
 
 @app.post("/")
 async def target(req: Request, res: Response):
-  # Your public key can be found on your application in the Developer Portal
 
   verify_key = VerifyKey(bytes.fromhex(PUBLIC_KEY))
 
@@ -149,6 +148,7 @@ async def target(req: Request, res: Response):
     return {"error": "Invalid request signature"}
 
   data = json.loads(body)
+
   if data.get("type") == 1: return {"type": 1}
 
   return data
@@ -175,20 +175,22 @@ import requests, json
 
 APPLICATION_ID  = os.getenv("MINIAPP_ID")
 BOT_TOKEN       = os.getenv("MINIBOT_TOKEN")
+DISCORD_COMMAND_URL = f"https://discord.com/api/v10/applications/{APPLICATION_ID}/commands"
+
 if APPLICATION_ID is None or BOT_TOKEN is None:
   print("Please set the environment variables MINIAPP_ID and MINIBOT_TOKEN")
   exit(1)
 
-DISCORD_COMMAND_URL = f"https://discord.com/api/v10/applications/{APPLICATION_ID}/commands"
 headers = {
     "Authorization": f"Bot {BOT_TOKEN}"
 }
 
 commands_directory = pathlib.Path(__file__).parent.absolute() / "commands"
+
 for file in commands_directory.glob("*.json"):
     with open(file, "r") as f:
-      command = json.load(f)
-      r = requests.post(DISCORD_COMMAND_URL, headers=headers, json=command)
+      json = json.load(f)
+      r = requests.post(DISCORD_COMMAND_URL, headers=headers, json=json)
       print(r.status_code)
       print(r.text)
 ```
